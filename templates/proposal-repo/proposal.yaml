@@ -1,0 +1,58 @@
+# Build manifest. Fields: proposal-factory docs/proposal-repo.md
+spec: pmd/0.1
+id: null
+title: null
+offeror: null
+client: null
+solicitation:
+  number: null
+  title: null
+  issued: null
+  questions_due: null
+  due: null
+  submit_to: null
+  amendments: []
+status: capture
+sources:
+  store: lfs
+document:
+  reference_docx: templates/reference.docx
+  page_size: letter
+  margins_in: 1
+  font: {body: Times New Roman, size_pt: 12}
+  numbering: auto
+  captions: {table: above, figure: below}
+  toc: true
+  toc_depth: 3
+  header: "{offeror} | {solicitation.number}"
+  footer: "{marking} | Page {page} of {pages}"
+  marking: null
+  cover:
+    title: "{title}"
+    subtitle: "Volume {volume.number}: {volume.title}"
+    logo: null
+    lines: ["Submitted to {client}", "{solicitation.number}"]
+    restriction: null
+styles:
+  paragraph: [Win Theme, Callout, Quote, Requirement, Small Print]
+  character: [Requirement Ref]
+  table_default: Proposal Table
+terms:
+  we: null
+  customer: null
+  numbers: chicago
+  avoid: [world-class, best-of-breed, synergy, robust, leverage, cutting-edge, seamless]
+volumes:
+  - id: technical
+    number: I
+    title: Technical
+    page_limit: null
+    counts_toward_limit: [sections]
+    output: build/technical.docx
+    sections:
+      - sections/technical/01-executive-summary.md
+glossary: glossary.yaml
+bibliography: null
+build:
+  command: null
+allow_raw: false
