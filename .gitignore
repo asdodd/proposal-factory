@@ -1,0 +1,4 @@
+# Proposal repos are cloned here; each is its own git repo.
+proposals/
+scratch/
+.DS_Store
