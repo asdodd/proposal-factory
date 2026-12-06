@@ -2,7 +2,7 @@
 
 A kit of markdown skills for writing proposals with agents.
 
-**There is no code here.**
+**There is no code here** apart from the two file-transfer scripts in `transfer/`, which never touch proposal content.
 Every step is a skill that Claude Code loads natively (`.claude/skills/`).
 Other agents (Codex, Cline, and so on) get the rules from `AGENTS.md` and can follow the skills as plain instructions.
 Where a step needs a tool (to pull text out of a PDF, say), the skill gives the command to run, not a script.
@@ -70,7 +70,28 @@ Ingest runs again whenever new material arrives (an amendment, a Q&A answer, a n
 | `docs/workflow.md` | Stages, human checkpoints, branches, commits and tags. |
 | `docs/best-practices.md` | What the research says, with links. |
 | `templates/proposal-repo/` | Files copied into every new proposal repo. |
+| `transfer/` | Scripts that disguise the kit's files for an upload, and restore them. |
 | `proposals/` | Proposal repos cloned locally (ignored by git). |
+
+## Moving files across
+
+Two scripts in `transfer/` disguise the kit's files for an upload that only accepts certain file types, and restore them afterwards.
+Both skip `.git` and `__pycache__`, refuse to overwrite anything, and take `--dry-run`.
+
+- `txtswap.py` renames every `.md`, `.yaml` and `.yml` file to `<name>.txt` (`SKILL.md` becomes `SKILL.md.txt`) and every file with no extension, dotfiles included, to `<name>.noext.txt`. Only names change.
+- `pyswap.py` turns every text file that isn't already `.py` into a `.py` file with every line commented out (`SKILL.md` becomes `SKILL.md.py`).
+  The result is valid Python that does nothing, and `back` restores the exact original bytes. It never touches real Python files or binary files.
+
+```
+python3 -B transfer/txtswap.py to-txt --dry-run   # list what would change
+python3 -B transfer/txtswap.py to-txt             # before upload
+python3 -B transfer/txtswap.py back               # after upload
+
+python3 -B transfer/pyswap.py to-py               # before upload
+python3 -B transfer/pyswap.py back                # after upload
+```
+
+No bytecode is ever committed: the scripts are run, not imported, `-B` stops Python writing any, and `.gitignore` excludes `__pycache__/` and `*.pyc`.
 
 ## Tools the skills call
 

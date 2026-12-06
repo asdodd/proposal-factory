@@ -10,6 +10,7 @@ Each proposal lives in its own git repo, cloned under `proposals/<name>/`; the s
    Skills, docs and templates are Markdown and YAML.
    When a step needs a tool, write the command in the skill.
    Don't add scripts, notebooks or packages; the `.docx` converter lives in its own repo (`docs/converter-contract.md`).
+   The only exception is `transfer/` (file-transfer helpers). Never commit bytecode (`__pycache__/`, `*.pyc`).
 2. **Markdown is the working format; follow the spec.**
    Every proposal file follows `docs/markdown-spec.md` (PMD v0.1).
    If the spec can't express something, stop and say so: don't invent syntax, and don't paste raw Word XML.

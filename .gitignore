@@ -2,3 +2,7 @@
 proposals/
 scratch/
 .DS_Store
+
+# No bytecode: the transfer scripts are run, never imported.
+__pycache__/
+*.py[cod]
