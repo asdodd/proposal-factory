@@ -1,0 +1,5 @@
+build/
+reviews/_in/*.md
+tmp/
+~$*
+.DS_Store
