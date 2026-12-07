@@ -36,6 +36,8 @@ Start your agent at the root of this repo.
 /proposal-release acme-cloud-2027 final            # gates, build, tag
 ```
 
+Helpers: `/unslop` (strip AI-sounding prose), `/to-questionnaire` (data call to an expert for missing facts), `/handoff` (pass work to a fresh session), `/retro` (improve this kit from a real run).
+
 ## The flow
 
 ```mermaid
@@ -69,6 +71,7 @@ Ingest runs again whenever new material arrives (an amendment, a Q&A answer, a n
 | `docs/converter-contract.md` | What the Python `.docx` converter must do with PMD. |
 | `docs/workflow.md` | Stages, human checkpoints, branches, commits and tags. |
 | `docs/best-practices.md` | What the research says, with links. |
+| `licenses/`, `CREDITS.md` | Sources of adapted skills. |
 | `templates/proposal-repo/` | Files copied into every new proposal repo. |
 | `transfer/` | Scripts that disguise the kit's files for an upload, and restore them. |
 | `proposals/` | Proposal repos cloned locally (ignored by git). |

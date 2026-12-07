@@ -32,7 +32,8 @@ History, branches, pull requests and tags in that repo are the record of how the
 │   ├── figures/FIGURES.md     id, file, source, origin, permission
 │   └── logos/
 ├── templates/reference.docx   Word styles the converter applies
-├── reviews/                   YYYY-MM-DD-<color>.md, feedback-*.md
+├── requests/                  questionnaires (data calls) sent to experts
+├── reviews/                   YYYY-MM-DD-<color>.md, feedback-*.md, retro-*.md
 └── build/                     generated .docx/.pdf (ignored by git)
 ```
 

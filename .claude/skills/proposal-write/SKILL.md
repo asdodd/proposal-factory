@@ -29,6 +29,6 @@ Write in PMD exactly (`docs/markdown-spec.md`); when unsure of syntax, check the
 ## Finish
 
 - Set front matter `status: draft`; update the matrix rows to `drafted`.
-- Run the `proposal-format` checks on the file.
+- Run `unslop` on the section, then the `proposal-format` checks.
 - Commit per section: `draft: transition plan (L.4.5, M.2.3)` with page estimate and open TBDs in the body.
 - Report: estimated pages vs budget, requirements answered, TBDs and who could resolve them.
