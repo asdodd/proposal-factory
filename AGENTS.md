@@ -26,10 +26,15 @@ Each proposal lives in its own git repo, cloned under `proposals/<name>/`; the s
    Never edit an original. Never commit a source the person marked as not to be stored; record it as external instead.
 6. **Small, explained commits in the proposal repo.**
    One logical change per commit, message says what and why (see `docs/workflow.md`).
-   Work on a branch and open a pull request for reviewable changes; humans merge.
+   Work on a branch and open a merge request for reviewable changes; humans merge.
 7. **Ask before anything outward-facing.**
-   Creating a GitHub repo, pushing, opening a pull request, tagging a submission, or sending anything to the customer needs the person's go-ahead in this session.
+   Creating a GitLab project, pushing, opening a merge request, tagging a submission, or sending anything to the customer needs the person's go-ahead in this session.
 8. **Stop at the human checkpoints** listed in `docs/workflow.md`: outline approval, each color-team review, and release.
+9. **Never read proprietary information.**
+   Before opening, extracting, rendering or copying any file brought in from outside (Word, PowerPoint, Excel, PDF, email, image, anything handed over), run the check in `docs/proprietary-check.md`.
+   A proprietary marking (slide master or layout, header, footer, watermark, document properties) means don't read the file at all; a mention only in the body means ask the person first.
+   The check is for incoming files only: this kit's own files, a proposal repo's Markdown and YAML, its `templates/reference.docx`, and builds of the proposal (with reviewers' marked-up copies of them) are exempt and read normally.
+10. **Works offline.** The kit runs on a machine with no internet access: don't add links to it or steps that fetch from the internet, and install tools with `pip` from a local wheelhouse (`README.md`).
 
 ## Writing style for proposals
 
@@ -47,4 +52,5 @@ Each proposal lives in its own git repo, cloned under `proposals/<name>/`; the s
 - The Markdown contract: `docs/markdown-spec.md`
 - Proposal repo layout: `docs/proposal-repo.md`
 - Pulling data from files: `docs/source-extraction.md`
+- Proprietary check: `docs/proprietary-check.md`
 - Converter requirements: `docs/converter-contract.md`

@@ -41,4 +41,4 @@ For each section create `sections/<volume>/NN-slug.md` with front matter from `d
 
 ## 5. Checkpoint
 
-Commit on branch `outline`, open a pull request if the person wants one, and ask for review of themes, outline and budget (this is the blue/pink team). Don't draft until they approve; record their changes and approval in `reviews/YYYY-MM-DD-pink.md`.
+Commit on branch `outline`, open a merge request if the person wants one, and ask for review of themes, outline and budget (this is the blue/pink team). Don't draft until they approve; record their changes and approval in `reviews/YYYY-MM-DD-pink.md`.

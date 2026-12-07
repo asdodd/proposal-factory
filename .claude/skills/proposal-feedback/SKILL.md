@@ -10,6 +10,8 @@ People review in Word; the source of truth stays Markdown. This skill turns thei
 
 ## 1. Read the markup
 
+- **Proprietary check first** (`docs/proprietary-check.md`), unless the file is a reviewer's marked-up copy of one of our builds: the person says so and its `docProps/core.xml` title matches `proposal.yaml` `title`. Emails, notes, PDFs and any other document get the check; don't read one that has a proprietary marking.
+
 - **DOCX**: `pandoc --track-changes=all <file> -t markdown -o reviews/_in/<name>.md`
   Insertions show as `[text]{.insertion author="…" date="…"}`, deletions as `{.deletion}`, comments as `[text]{.comment-start id="…" author="…"}` … `{.comment-end}`.
   Also keep the plain accepted text: `pandoc --track-changes=accept <file> -t markdown`.

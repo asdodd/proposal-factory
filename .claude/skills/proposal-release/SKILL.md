@@ -33,7 +33,7 @@ Convert to PDF with LibreOffice and check: page count per volume against limits,
 ## 3. Record
 
 - `reviews/release-<level>-YYYY-MM-DD.md`: commit hash, build command and converter version, page counts, gates and accepted exceptions, SHA-256 of each output file.
-- Build outputs stay out of git (`build/` is ignored); attach them to a GitHub release if the person wants them stored: `gh release create <tag> build/*.docx build/*.pdf --notes-file reviews/release-….md` (ask first).
+- Build outputs stay out of git (`build/` is ignored); attach them to a GitLab release if the person wants them stored: `glab release create <tag> build/*.docx build/*.pdf --notes-file reviews/release-….md`, or upload them in the GitLab web interface (ask first).
 - With the person's go-ahead: `git tag -a <level>-YYYY-MM-DD -m "<summary>"` (or `submitted`, `submitted-v2`), push the tag.
 - For `--submitted`: set `proposal.yaml` `status: submitted`, and note how and when it was delivered.
 

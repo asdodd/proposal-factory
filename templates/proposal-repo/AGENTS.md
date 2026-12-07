@@ -8,3 +8,4 @@ If you are working here without the factory:
 - Cite every factual claim: `<!-- src: SRC-NNN location -->` after the sentence (ids in `sources/INDEX.md`).
 - Unknown facts are `[[TBD: …]]`, never guesses.
 - One sentence per line. Small commits that say what and why. Never edit `*/originals/`.
+- Never read proprietary information: run proposal-factory's `docs/proprietary-check.md` on every file brought in from outside before opening it, and don't read a file with a proprietary marking.

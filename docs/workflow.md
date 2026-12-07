@@ -6,8 +6,8 @@ Stages, who decides, and how work is recorded in the proposal repo.
 
 | Stage | Skill | Output | Human checkpoint |
 |---|---|---|---|
-| Start | `proposal-new` | New private repo from the template | Confirm name, owner/org, visibility before the repo is created. |
-| Ingest | `source-ingest` | `solicitation/extracted/`, `sources/extracted/`, `sources/INDEX.md` | Confirm what may be stored in git. |
+| Start | `proposal-new` | New private GitLab project from the template | Confirm name, namespace, visibility before the project is created. |
+| Ingest | `source-ingest` | `solicitation/extracted/`, `sources/extracted/`, `sources/INDEX.md` | Confirm what may be stored in git; decide on files whose proprietary check found the word in the body. |
 | Shred | `rfp-shred` | `compliance/requirements.md`, `compliance/compliance-matrix.md` | — |
 | Strategy & outline | `proposal-outline` | `strategy/win-themes.md`, `strategy/outline.md`, section skeletons, `proposal.yaml` | **Blue/pink review**: approve themes, outline and page budget before drafting. |
 | Draft | `proposal-write` | `sections/**` | — |
@@ -19,11 +19,11 @@ Stages, who decides, and how work is recorded in the proposal repo.
 
 Stages loop: new amendments go back through ingest and shred; review findings go back to draft.
 
-## Branches and pull requests (in the proposal repo)
+## Branches and merge requests (in the proposal repo)
 
 - `main` is the current agreed proposal. It should build at all times.
 - Work on a branch per stage or section: `outline`, `draft/technical-approach`, `review/red-fixes`, `amendment/A0002`.
-- Open a pull request for each; the description lists requirements touched, open `[[TBD]]`s and anything a reviewer should check. Humans merge.
+- Open a merge request for each; the description lists requirements touched, open `[[TBD]]`s and anything a reviewer should check. Humans merge.
 - Small changes (typo, citation fix) may go straight to a branch the person is already reviewing.
 
 ## Commits
