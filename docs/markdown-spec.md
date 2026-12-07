@@ -4,7 +4,7 @@ PMD is the contract between the agents that write a proposal and the Python conv
 An agent writes only what this spec allows; the converter must handle everything it allows.
 When the two disagree, this file wins; change it here first, then bump `spec:` in `proposal.yaml`.
 
-PMD is [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) (pandoc 3.1 or later) with a fixed set of attributes and [Quarto-style](https://quarto.org/docs/authoring/cross-references.html) cross-reference ids.
+PMD is Pandoc Markdown (pandoc 3.1 or later; see the pandoc manual, section "Pandoc's Markdown") with a fixed set of attributes and Quarto-style cross-reference ids.
 That keeps it readable on GitHub, previewable with plain `pandoc`, and parseable by any converter built on pandoc's AST.
 
 Contents:
@@ -61,7 +61,7 @@ The converter needs only `id`, `title` and `volume`; the rest is for agents and 
 
 - **Semantic line breaks**: one sentence per line; long sentences may break at a clause.
   A blank line separates paragraphs.
-  Markdown joins the lines, so this changes nothing in Word but makes every diff show the exact sentence that changed ([sembr.org](https://sembr.org)).
+  Markdown joins the lines, so this changes nothing in Word but makes every diff show the exact sentence that changed (the Semantic Line Breaks convention).
 - Write straight quotes (`"`, `'`); the converter makes them curly.
   Type em (—) and en (–) dashes as the characters themselves.
 - Non-breaking space: backslash-space, e.g. `10\ GB`, `Mr.\ Smith`.

@@ -6,7 +6,7 @@
 | Solicitation | <number> — <title> |
 | Due | <date, time, time zone> |
 | Status | capture |
-| Built with | [proposal-factory](https://github.com/asdodd/proposal-factory), PMD spec v0.1 |
+| Built with | proposal-factory, PMD spec v0.1 |
 
 The proposal is written in Markdown under `sections/`, following the Proposal Markdown spec, and built into Word with the converter named in `proposal.yaml` (`build.command`).
 Sources are cataloged in `sources/INDEX.md`; requirements and their status are in `compliance/compliance-matrix.md`.

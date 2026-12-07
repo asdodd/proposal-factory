@@ -99,12 +99,14 @@ No bytecode is ever committed: the scripts are run, not imported, `-B` stops Pyt
 ## Tools the skills call
 
 None are required to read this repo; the skills say when each is needed.
+The kit is meant to run offline: install every tool before the machine is disconnected.
+`uvx` downloads a package the first time it runs, so run each `uvx` command below once while online (or install it with `uv tool install`) so it is cached.
 
 - `gh` and `git` (with `git-lfs`) for repos.
-- [`uv`](https://docs.astral.sh/uv/) so tools run with `uvx` and nothing is installed into a project.
-- [MarkItDown](https://github.com/microsoft/markitdown) (`uvx --from 'markitdown[all]' markitdown`) for PDF, DOCX, PPTX, XLSX, email.
-- [Docling](https://github.com/docling-project/docling) (`uvx docling`) for PDFs with hard tables or layouts.
-- [Pandoc](https://pandoc.org) for DOCX in and out, including comments and tracked changes.
+- `uv` so tools run with `uvx` and nothing is installed into a project.
+- MarkItDown (`uvx --from 'markitdown[all]' markitdown`) for PDF, DOCX, PPTX, XLSX, email.
+- Docling (`uvx docling`) for PDFs with hard tables or layouts.
+- Pandoc for DOCX in and out, including comments and tracked changes.
 - Poppler (`pdftotext`, `pdftoppm`, `pdfimages`), LibreOffice (`soffice`) and `ocrmypdf` for page images, legacy formats and scans.
 
 On macOS: `brew install gh git-lfs uv pandoc poppler ocrmypdf && brew install --cask libreoffice`.

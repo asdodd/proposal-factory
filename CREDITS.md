@@ -1,6 +1,6 @@
 # Credits
 
-Some skills are adapted from open-source work via [software-factory](https://github.com/asdodd/software-factory). Each names its source in `metadata.credits` in its frontmatter.
+Some skills are adapted from open-source work via software-factory (`asdodd/software-factory`). Each names its source in `metadata.credits` in its frontmatter.
 
 | Skill | Source | Author | License |
 |---|---|---|---|
