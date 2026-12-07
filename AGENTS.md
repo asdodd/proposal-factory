@@ -10,7 +10,7 @@ Each proposal lives in its own git repo, cloned under `proposals/<name>/`; the s
    Skills, docs and templates are Markdown and YAML.
    When a step needs a tool, write the command in the skill.
    Don't add scripts, notebooks or packages; the `.docx` converter lives in its own repo (`docs/converter-contract.md`).
-   The only exception is `transfer/` (file-transfer helpers). Never commit bytecode (`__pycache__/`, `*.pyc`).
+   The only exceptions are `transfer/` (file-transfer helpers) and `hooks/` (the proprietary guard). Never commit bytecode (`__pycache__/`, `*.pyc`).
 2. **Markdown is the working format; follow the spec.**
    Every proposal file follows `docs/markdown-spec.md` (PMD v0.1).
    If the spec can't express something, stop and say so: don't invent syntax, and don't paste raw Word XML.
@@ -31,8 +31,9 @@ Each proposal lives in its own git repo, cloned under `proposals/<name>/`; the s
    Creating a GitLab project, pushing, opening a merge request, tagging a submission, or sending anything to the customer needs the person's go-ahead in this session.
 8. **Stop at the human checkpoints** listed in `docs/workflow.md`: outline approval, each color-team review, and release.
 9. **Never read proprietary information.**
-   Before opening, extracting, rendering or copying any file brought in from outside (Word, PowerPoint, Excel, PDF, email, image, anything handed over), run the check in `docs/proprietary-check.md`.
-   A proprietary marking (slide master or layout, header, footer, watermark, document properties) means don't read the file at all; a mention only in the body means ask the person first.
+   Any file brought in from outside (Word, PowerPoint, Excel, PDF, email, image, anything handed over) is checked before it is opened, extracted, rendered or copied (`docs/proprietary-check.md`).
+   In Claude Code a hook enforces it and blocks the call; never try to get around the guard, and never change `hooks/` or `.claude/settings.json`.
+   A proprietary marking (slide master or layout, header, footer, watermark, document properties) means don't read the file at all; a mention only in the body means ask the person, who clears it themselves with `hooks/proprietary-clear.sh`.
    The check is for incoming files only: this kit's own files, a proposal repo's Markdown and YAML, its `templates/reference.docx`, and builds of the proposal (with reviewers' marked-up copies of them) are exempt and read normally.
 10. **Works offline.** The kit runs on a machine with no internet access: don't add links to it or steps that fetch from the internet, and install tools with `pip` from a local wheelhouse (`README.md`).
 

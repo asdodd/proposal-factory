@@ -1,7 +1,8 @@
 # Proprietary check
 
 We don't read proprietary information.
-Before any file from outside is opened, extracted, rendered, copied into a repo or described, run the check below on it.
+Before any file from outside is opened, extracted, rendered, copied into a repo or described, it is checked.
+A hook enforces this in Claude Code: the agent can't skip it.
 The check prints only labels (`MARKING`, `BODY`, `UNCHECKED`, `CLEAR`) and the names of the parts or pages that matched, never the text, so running it doesn't read the document.
 
 ## What it applies to
@@ -14,90 +15,69 @@ That includes the solicitation, past proposals, résumés, decks, spreadsheets, 
 - a proposal repo's own Markdown and YAML, including `sources/extracted/`, which only holds files that already passed;
 - the proposal's Word template, `templates/reference.docx` (its footer often carries our own legend);
 - builds of the proposal (`build/`), and a reviewer's marked-up copy of one.
-  Treat a file as a marked-up build only when the person says it is one and its title matches the proposal: `unzip -p <file> docProps/core.xml | grep -o '<dc:title>[^<]*'` against `proposal.yaml` `title`.
-  The converter writes the title there; if it doesn't match, check the file.
+  A `.docx` in `reviews/_in/` counts as a marked-up build when its title (`docProps/core.xml`, which the converter writes) matches `proposal.yaml` `title`; otherwise it is checked.
 
-## Run it
+The exact rules are in `hooks/proprietary-scope.conf`.
 
-Set `f` to the file, then run the block as it is.
-It needs `unzip`, `awk`, `sed`, Poppler (`pdftotext`, `pdfinfo`), LibreOffice (`soffice`) for legacy formats, `ocrmypdf` for scanned PDFs, `tesseract` for images and `markitdown` for `.msg`; a missing tool shows as `UNCHECKED`.
-It works in bash 3.2 (macOS) and later.
-Legacy binary formats are converted to OOXML in scratch space first; because a conversion can drop text, the raw file is also searched, and a hit there that the conversion lost shows as `BODY`.
+## How it is enforced
 
-```bash
-f='path/to/incoming/file'
-t=$(mktemp -d); : > "$t/out"
-hit() { grep -qi proprietary "$1" || tr -d '\n' < "$1" | sed 's/<[^>]*>//g' | grep -qi proprietary; }
-pages() { awk 'BEGIN{RS="\f"} {k=0; n=split($0,L,"\n"); for(i=1;i<=n;i++) if(L[i]~/[^[:space:]]/) G[++k]=tolower(L[i]);
-  m=0; b=0; for(i=1;i<=k;i++) if(G[i]~/proprietary/){ if(k>8 && (i<=3||i>k-3)) m=1; else b=1 }
-  if(m) print "MARKING: page " NR " (top or bottom lines)"; else if(b) print "BODY: page " NR; delete G}' "$1"; }
-zipdoc() {
-  unzip -Z1 "$1" > "$t/list" 2>/dev/null || { echo "UNCHECKED: $2 is not a readable zip (encrypted or damaged)"; return; }
-  grep -E '\.xml$' "$t/list" | grep -v '^\[' | while read -r p; do
-    unzip -p "$1" "$p" > "$t/part" 2>/dev/null
-    case "$p" in
-      ppt/slideMasters/*|ppt/slideLayouts/*|ppt/notesMasters/*|ppt/handoutMasters/*|word/header*|word/footer*|docProps/*|customXml/*|styles.xml|meta.xml)
-        hit "$t/part" && echo "MARKING: ${2:+$2 }$p" ;;
-      xl/worksheets/*)
-        if grep -Eio '<(odd|even|first)(Header|Footer)>[^<]*' "$t/part" | grep -qi proprietary; then echo "MARKING: ${2:+$2 }$p (print header/footer)"
-        elif hit "$t/part"; then echo "BODY: ${2:+$2 }$p"; fi ;;
-      *) hit "$t/part" && echo "BODY: ${2:+$2 }$p" ;;
-    esac
-  done
-  grep -E '/embeddings/' "$t/list" | while read -r p; do
-    case "$p" in
-      *.docx|*.xlsx|*.pptx|*.docm|*.xlsm|*.pptm) mkdir -p "$t/e"; unzip -p "$1" "$p" > "$t/e/x"; zipdoc "$t/e/x" "$2>$p" ;;
-      *) echo "UNCHECKED: $2 embedded object $p" ;;
-    esac
-  done
-}
-lc=$(printf %s "$f" | tr 'A-Z' 'a-z')
-{ case "$lc" in
-  *.docx|*.docm|*.dotx|*.pptx|*.pptm|*.potx|*.ppsx|*.xlsx|*.xlsm|*.xltx|*.vsdx|*.odt|*.odp|*.ods) zipdoc "$f" "" ;;
-  *.doc|*.dot|*.rtf|*.ppt|*.pps|*.pot|*.xls|*.xlt)
-    case "$lc" in *.pp?|*.pot) to=pptx ;; *.xl?) to=xlsx ;; *) to=docx ;; esac
-    soffice --headless --convert-to "$to" --outdir "$t/c" "$f" >/dev/null 2>&1
-    c=$(ls "$t/c"/*."$to" 2>/dev/null | head -1)
-    if [ -n "$c" ]; then zipdoc "$c" ""; else echo "UNCHECKED: soffice could not convert it"; fi
-    { strings "$f"; strings -el "$f"; } 2>/dev/null | grep -qi proprietary && echo "BODY: found in the raw file; location unknown" ;;
-  *.pdf)
-    { pdfinfo "$f"; pdfinfo -meta "$f"; } > "$t/meta" 2>&1; hit "$t/meta" && echo "MARKING: PDF metadata"
-    pdftotext -layout "$f" "$t/p.txt" 2>/dev/null || echo "UNCHECKED: pdftotext failed (encrypted?)"
-    if [ -s "$t/p.txt" ] && grep -q '[[:alnum:]]' "$t/p.txt"; then pages "$t/p.txt"
-    elif ocrmypdf --sidecar "$t/ocr.txt" "$f" "$t/ocr.pdf" >/dev/null 2>&1; then pages "$t/ocr.txt"
-    else echo "UNCHECKED: no text layer and OCR unavailable"; fi ;;
-  *.eml)
-    sed '/^[[:space:]]*$/q' "$f" | grep -Ei '^(subject|sensitivity|msip_labels|x-[a-z-]*classification)' | grep -qi proprietary && echo "MARKING: email header"
-    grep -qi proprietary "$f" && echo "BODY: email (body or attachment); save attachments and check each" ;;
-  *.msg)
-    if markitdown "$f" > "$t/m.md" 2>/dev/null; then
-      grep -Ei '^[*# ]*subject' "$t/m.md" | grep -qi proprietary && echo "MARKING: email subject"
-      grep -qi proprietary "$t/m.md" && echo "BODY: email; save attachments and check each"
-    else echo "UNCHECKED: markitdown unavailable"; fi ;;
-  *.png|*.jpg|*.jpeg|*.tif|*.tiff|*.gif|*.bmp)
-    if tesseract "$f" "$t/ocr" >/dev/null 2>&1; then hit "$t/ocr.txt" && echo "BODY: text in image"
-    else echo "UNCHECKED: tesseract unavailable"; fi ;;
-  *.txt|*.md|*.csv|*.tsv|*.html|*.htm|*.xml|*.json|*.yaml|*.yml) hit "$f" && echo "BODY: text file" ;;
-  *) echo "UNCHECKED: no check for this file type" ;;
-esac; } >> "$t/out"
-if [ -s "$t/out" ]; then sort -u "$t/out"; else echo "CLEAR"; fi
-rm -rf "$t"
+`.claude/settings.json` registers `hooks/proprietary-guard.py` as a Claude Code `PreToolUse` hook.
+Before every `Read`, `Grep` and `Bash` call it:
+1. works out the files the call would touch: the file read, the folder searched, and every existing path written in the shell command;
+2. skips the ones `hooks/proprietary-scope.conf` exempts (the kit, the proposal's own text, template and builds, system folders);
+3. checks the rest with `hooks/proprietary-check.sh`, caching each result by path, size and modification time so a file is checked once until it changes;
+4. blocks the call if any file has a `MARKING`, is `UNCHECKED`, or has a `BODY` mention nobody has cleared, and tells the agent which files and where, never the text.
+
+It also blocks the agent from changing the guard: writes to `hooks/` or `.claude/settings*.json`, and any command that mentions the clearances, the guard's state (`~/.config/proprietary-guard/`) or `proprietary-clear`.
+The person changes those themselves.
+
+The guard needs `python3` (standard library only); the check needs `unzip`, `awk`, `sed`, Poppler (`pdftotext`, `pdfinfo`), LibreOffice (`soffice`) for legacy formats, `ocrmypdf` for scanned PDFs, `tesseract` for images and `markitdown` for `.msg`.
+A missing tool shows as `UNCHECKED`.
+
+## Check up front
+
+To see results before reading, for a file, a folder or several:
+
+```
+python3 -B hooks/proprietary-guard.py --scan <file-or-folder>... [--all]
 ```
 
-For a folder, run it once per file (`find <folder> -type f`); for a `.zip`, unzip it to a scratch folder outside the repo first.
-For OOXML, `slideN.xml` is the slide's internal number, which usually but not always matches its position.
+It prints a count and the `MARKING`, `UNCHECKED` and uncleared `BODY` files (50 of each unless `--all`), or `CLEAR`.
+The guard lets this command through and its results fill the cache.
+To check one file by hand without the cache, `hooks/proprietary-check.sh <file>` prints its labels.
+
+## Clearing a body mention
+
+Only the person clears, in their own terminal (the script refuses to run inside an agent session, and the guard blocks the agent from running it):
+
+```
+hooks/proprietary-clear.sh <file> "why it is ordinary text"       # one file, by its SHA-256
+hooks/proprietary-clear.sh --path '<glob>' "what this covers"     # every file whose full path matches
+```
+
+Clearances go to `~/.config/proprietary-guard/clearances.tsv` with who and when.
+A file cleared by SHA-256 needs clearing again if it changes.
+A `MARKING` or `UNCHECKED` file can't be cleared.
 
 ## What the result means
 
 | Result | Meaning | Do |
 |---|---|---|
 | `MARKING` | "Proprietary" is in a slide master or layout, a header or footer (watermarks live there), document properties or a sensitivity label, the top or bottom three lines of a PDF page longer than eight lines, or an email's subject or label. | **Don't read it.** No opening, extracting, rendering, copying into a repo, summarizing or quoting. Tell the person the file name and where the marking is. Record it under "Declined" in `sources/INDEX.md` (file name, SHA-256, date, where marked) and don't store the original. |
-| `BODY` only | The word is in the content (often harmless, e.g. an RFP telling offerors how to mark proprietary data). | Don't read it yet. Tell the person which parts or pages matched and ask whether it is a proprietary marking. A marking: decline as above. Ordinary text: go ahead, and record `proprietary_check: body mention, cleared by <role> YYYY-MM-DD` in the extraction's front matter. |
+| `BODY` only | The word is in the content (often harmless, e.g. an RFP telling offerors how to mark proprietary data). | Don't read it yet. Tell the person which parts or pages matched and ask whether it is a proprietary marking. A marking: decline as above. Ordinary text: the person clears it (below); then go ahead, and record `proprietary_check: body mention, cleared by <role> YYYY-MM-DD` in the extraction's front matter. |
 | `UNCHECKED` | Part of the file couldn't be checked (encrypted, damaged, unknown type, tool missing, embedded object). | Don't read it. Tell the person what couldn't be checked; install the tool or get a readable copy, then check again. |
 | `CLEAR` | No match. | Go ahead; record `proprietary_check: clear` in the front matter. |
 
 The person can't waive a `MARKING` in chat.
 If they believe the file is cleared for use, they supply a copy that no longer carries the marking (for example the released version), and that copy is checked like any other.
 
-The check reads text, not pictures: a marking drawn as an image can slip through.
-If you later see a proprietary marking on a rendered page or slide, stop, delete the extraction and the original from the working tree before anything is committed, and treat the file as `MARKING`.
+## Limits
+
+The guard is a strong guard against slips, not a guarantee, so the rule in `AGENTS.md` still applies on its own:
+- It reads text, not pictures: a marking drawn as an image can slip through.
+- In a shell command it sees the paths written in it. A path hidden in a variable, built by a script, or inside a here-document is not seen.
+- A folder named in a shell command is checked only when the command can read file contents (`grep`, `cat`, `find`, `markitdown`, `python` and similar); `cd`, `git -C`, `ls` and `cp` don't trigger it. Folders outside the kit with more than 2,000 files, and folders above the kit (`/`, your home folder), are not walked.
+- It runs only in Claude Code. In another agent (Codex), follow the procedure by hand: `--scan` before reading, and the person clears.
+- If the guard itself fails, it blocks the call (fails closed). If `python3` is missing, the hook can't run and Claude Code lets the call through, so keep `python3` installed.
+
+If you see a proprietary marking on a rendered page or slide, stop, delete the extraction and the original from the working tree before anything is committed, and treat the file as `MARKING`.
