@@ -5,7 +5,7 @@ An agent writes only what this spec allows; the converter must handle everything
 When the two disagree, this file wins; change it here first, then bump `spec:` in `proposal.yaml`.
 
 PMD is Pandoc Markdown (pandoc 3.1 or later; see the pandoc manual, section "Pandoc's Markdown") with a fixed set of attributes and Quarto-style cross-reference ids.
-That keeps it readable on GitHub, previewable with plain `pandoc`, and parseable by any converter built on pandoc's AST.
+That keeps it readable on GitLab, previewable with plain `pandoc`, and parseable by any converter built on pandoc's AST.
 
 Contents:
 1. Files and build order
@@ -165,7 +165,7 @@ An image alone in its own paragraph is a figure:
 ![Our three-wave migration keeps every mission system online.](../../assets/figures/fig-migration-waves.png){#fig-migration-waves width=6.5in fig-alt="Timeline of three migration waves over 9 months with a pilot in month 1."}
 ```
 
-- **Path** relative to the Markdown file, so it previews on GitHub (`../../assets/figures/…` from `sections/<volume>/`).
+- **Path** relative to the Markdown file, so it previews on GitLab (`../../assets/figures/…` from `sections/<volume>/`).
 - **Caption** (the alt-text brackets) is an action caption: a full sentence that says what the reader should conclude, not just a label.
 - **Attributes**: `#fig-<id>` (required), `width=` in `in` or `%` of text width (required; max `6.5in` portrait with 1" margins, `9in` landscape), `fig-alt="…"` (required; describes the image for accessibility).
 - Caption position from `proposal.yaml` `document.captions.figure` (default `below`).

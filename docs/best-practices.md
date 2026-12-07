@@ -19,7 +19,7 @@ Sources are cited by name only, because the kit runs on machines without interne
 
 - **One sentence per line** (semantic line breaks) makes diffs and reviews show the exact sentence that changed, and doesn't change the output.
   Source: *Semantic Line Breaks*.
-- **Docs as code**: plain text in version control, review by pull request, builds from the repo, tags for releases.
+- **Docs as code**: plain text in version control, review by merge request, builds from the repo, tags for releases.
   Source: *Write the Docs: Docs as Code*.
 - **Large binaries in Git LFS** so repos stay fast. Source: *Git LFS*.
 

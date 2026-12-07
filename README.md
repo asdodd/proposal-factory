@@ -99,14 +99,32 @@ No bytecode is ever committed: the scripts are run, not imported, `-B` stops Pyt
 ## Tools the skills call
 
 None are required to read this repo; the skills say when each is needed.
-The kit is meant to run offline: install every tool before the machine is disconnected.
-`uvx` downloads a package the first time it runs, so run each `uvx` command below once while online (or install it with `uv tool install`) so it is cached.
+The kit runs offline: install every tool before the machine is disconnected, or bring it across on removable media.
 
-- `gh` and `git` (with `git-lfs`) for repos.
-- `uv` so tools run with `uvx` and nothing is installed into a project.
-- MarkItDown (`uvx --from 'markitdown[all]' markitdown`) for PDF, DOCX, PPTX, XLSX, email.
-- Docling (`uvx docling`) for PDFs with hard tables or layouts.
+- `git` (with `git-lfs`) for repos, and `glab` (the GitLab CLI) if you have it; without it, create projects, merge requests and releases in the GitLab web interface.
+- MarkItDown (`markitdown`) for PDF, DOCX, PPTX, XLSX, email.
+- Docling (`docling`) for PDFs with hard tables or layouts.
 - Pandoc for DOCX in and out, including comments and tracked changes.
 - Poppler (`pdftotext`, `pdftoppm`, `pdfimages`), LibreOffice (`soffice`) and `ocrmypdf` for page images, legacy formats and scans.
 
-On macOS: `brew install gh git-lfs uv pandoc poppler ocrmypdf && brew install --cask libreoffice`.
+- `tesseract` (installed with `ocrmypdf`) so the proprietary check can read text in images.
+
+MarkItDown and Docling come from `pip`, into one virtual environment outside every repo.
+On a machine with internet access and the same operating system and Python version, download everything:
+
+```
+pip download 'markitdown[all]' docling -d wheelhouse
+python3 -m venv /tmp/dl && /tmp/dl/bin/pip install --no-index --find-links wheelhouse docling && /tmp/dl/bin/docling-tools models download -o docling-models
+```
+
+Copy `wheelhouse/` and `docling-models/` to the offline machine, then:
+
+```
+python3 -m venv ~/.venvs/proposal-tools
+~/.venvs/proposal-tools/bin/pip install --no-index --find-links wheelhouse 'markitdown[all]' docling
+```
+
+Put `~/.venvs/proposal-tools/bin` on `PATH`, and run Docling with `--artifacts-path <path to docling-models>` so it never tries to download its models.
+Check the exact flags with `docling --help` and `docling-tools models download --help` for the version you downloaded.
+
+On macOS, with internet access: `brew install glab git-lfs pandoc poppler ocrmypdf && brew install --cask libreoffice`.

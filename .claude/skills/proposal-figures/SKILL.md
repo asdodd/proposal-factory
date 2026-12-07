@@ -23,7 +23,7 @@ Rules for how figures appear in Markdown: `docs/markdown-spec.md` §8. This skil
 
 ## reuse `SRC-NNN` `<image>`
 
-Copy from `sources/extracted/SRC-NNN-slug/` to `assets/figures/fig-<id>.png`. Check it is ours or permitted, that it shows nothing from another customer (names, logos, data), and that it is sharp enough at the target width (pixels ÷ inches ≥ 300; if not, recreate it). Record origin as `SRC-NNN <location>`.
+Reuse only from an ingested source (it has passed the proprietary check); an image or deck that hasn't been ingested goes through `source-ingest` first. Copy from `sources/extracted/SRC-NNN-slug/` to `assets/figures/fig-<id>.png`. Check it is ours or permitted, that it shows nothing from another customer (names, logos, data), and that it is sharp enough at the target width (pixels ÷ inches ≥ 300; if not, recreate it). Record origin as `SRC-NNN <location>`.
 
 ## check
 

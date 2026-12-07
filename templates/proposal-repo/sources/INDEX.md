@@ -12,3 +12,10 @@ Reusable facts with their source, so writers don't reread whole documents.
 
 | Fact | Source | Used in |
 |---|---|---|
+
+## Declined
+
+Files not read because the proprietary check found a marking (`docs/proprietary-check.md` in proposal-factory). Never stored here.
+
+| File | SHA-256 | Date | Where marked | Provided by |
+|---|---|---|---|---|

@@ -1,7 +1,7 @@
 # The proposal repo
 
 Every proposal is its own git repo, created from `templates/proposal-repo/` by the `proposal-new` skill and cloned to `proposals/<name>/` in this factory.
-History, branches, pull requests and tags in that repo are the record of how the proposal was built and what was submitted.
+History, branches, merge requests and tags in that repo are the record of how the proposal was built and what was submitted.
 
 ## Layout
 

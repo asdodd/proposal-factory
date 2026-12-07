@@ -14,7 +14,7 @@ Sources are cataloged in `sources/INDEX.md`; requirements and their status are i
 ## Working on it
 
 Clone into a proposal-factory checkout (`proposals/<name>/`) and start your agent at the factory root, so its skills apply.
-Work on a branch; open a pull request; a person merges.
+Work on a branch; open a merge request; a person merges.
 
 ## Versions
 
