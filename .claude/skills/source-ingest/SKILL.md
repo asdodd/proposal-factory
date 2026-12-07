@@ -11,9 +11,9 @@ Everything happens inside `proposals/<proposal>/`.
 
 ## ingest
 
-1. **Proprietary check first**, on every file given (recurse folders; unzip archives to scratch space outside the repo), before anything else opens it: run the block in `docs/proprietary-check.md` once per file and act on the result as that page says.
+1. **Proprietary check first**, on every file given (recurse folders; unzip archives to scratch space outside the repo), before anything else opens it: `python3 -B hooks/proprietary-guard.py --scan <files or folder>`, and act on the result as `docs/proprietary-check.md` says. (The guard hook also blocks any read of a file that fails.)
    `MARKING` and `UNCHECKED` files go no further: list them for the person, add `MARKING` ones to "Declined" in `sources/INDEX.md`, and don't store them.
-   `BODY` files wait for the person's answer.
+   `BODY` files wait until the person decides: they decline it, or clear it themselves with `hooks/proprietary-clear.sh`.
 2. **Inventory** the files that passed: name, type, size, pages/slides/sheets. Show it, with the declined and waiting files, and ask:
    - which are the **solicitation** (RFP, attachments, amendments, Q&A) versus **sources** to draw on;
    - anything that must **not** be stored in git or quoted (`sensitivity`).

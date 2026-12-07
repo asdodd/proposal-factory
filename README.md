@@ -2,7 +2,7 @@
 
 A kit of markdown skills for writing proposals with agents.
 
-**There is no code here** apart from the two file-transfer scripts in `transfer/`, which never touch proposal content.
+**There is no code here** apart from the two file-transfer scripts in `transfer/`, which never touch proposal content, and the proprietary guard in `hooks/`, which stops agents reading files marked proprietary.
 Every step is a skill that Claude Code loads natively (`.claude/skills/`).
 Other agents (Codex, Cline, and so on) get the rules from `AGENTS.md` and can follow the skills as plain instructions.
 Where a step needs a tool (to pull text out of a PDF, say), the skill gives the command to run, not a script.
@@ -68,12 +68,14 @@ Ingest runs again whenever new material arrives (an amendment, a Q&A answer, a n
 | `docs/markdown-spec.md` | **The contract**: Proposal Markdown (PMD) v0.1. |
 | `docs/proposal-repo.md` | Layout of a proposal repo and what each file is for. |
 | `docs/source-extraction.md` | How to pull text, tables and images from each file type. |
+| `docs/proprietary-check.md` | The proprietary check, the guard that enforces it, and how the person clears body mentions. |
 | `docs/converter-contract.md` | What the Python `.docx` converter must do with PMD. |
 | `docs/workflow.md` | Stages, human checkpoints, branches, commits and tags. |
 | `docs/best-practices.md` | What the research says, with links. |
 | `licenses/`, `CREDITS.md` | Sources of adapted skills. |
 | `templates/proposal-repo/` | Files copied into every new proposal repo. |
 | `transfer/` | Scripts that disguise the kit's files for an upload, and restore them. |
+| `hooks/`, `.claude/settings.json` | The proprietary guard: a Claude Code hook that checks files before the agent reads them (`docs/proprietary-check.md`). |
 | `proposals/` | Proposal repos cloned locally (ignored by git). |
 
 ## Moving files across
@@ -108,6 +110,7 @@ The kit runs offline: install every tool before the machine is disconnected, or 
 - Poppler (`pdftotext`, `pdftoppm`, `pdfimages`), LibreOffice (`soffice`) and `ocrmypdf` for page images, legacy formats and scans.
 
 - `tesseract` (installed with `ocrmypdf`) so the proprietary check can read text in images.
+- `python3` for the proprietary guard (`hooks/`, `docs/proprietary-check.md`), a Claude Code hook that blocks reading proprietary files.
 
 MarkItDown and Docling come from `pip`, into one virtual environment outside every repo.
 On a machine with internet access and the same operating system and Python version, download everything:
